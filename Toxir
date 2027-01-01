@@ -1,0 +1,54 @@
+
+import os
+import asyncio
+from aiogram import Bot, Dispatcher, F
+from aiogram.filters import CommandStart
+from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError("BOT_TOKEN sozlanmagan")
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher()
+
+menu = ReplyKeyboardMarkup(
+    keyboard=[
+        [KeyboardButton(text="⭐ STARS")],
+        [KeyboardButton(text="🎁 NFT")],
+        [KeyboardButton(text="📞 ADMIN")]
+    ],
+    resize_keyboard=True
+)
+
+@dp.message(CommandStart())
+async def start(message: Message):
+    await message.answer(
+        "⭐ TOXA | STARS\n\nStars va NFT do'koniga xush kelibsiz!",
+        reply_markup=menu
+    )
+
+@dp.message(F.text == "⭐ STARS")
+async def stars(message: Message):
+    await message.answer(
+        "⭐ Telegram Stars\n\n"
+        "Stars bo'yicha ma'lumot olish uchun admin bilan bog'laning."
+    )
+
+@dp.message(F.text == "🎁 NFT")
+async def nft(message: Message):
+    await message.answer(
+        "🎁 Telegram NFT Gifts\n\n"
+        "NFT kolleksiyalari bo'yicha ma'lumot uchun admin bilan bog'laning."
+    )
+
+@dp.message(F.text == "📞 ADMIN")
+async def admin(message: Message):
+    await message.answer("Admin: @ToxaStarsNFTBot")
+
+async def main():
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())
